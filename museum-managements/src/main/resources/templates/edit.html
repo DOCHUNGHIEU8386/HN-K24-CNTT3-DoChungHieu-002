@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Artifact</title>
+</head>
+<body>
+
+<h2>✏️ Edit Artifact</h2>
+
+<form action="/save" method="post" th:object="${artifact}">
+
+    <input type="hidden" th:field="*{id}">
+
+    <p>
+        Name:
+        <input type="text" th:field="*{name}">
+        <span th:errors="*{name}" style="color:red"></span>
+    </p>
+
+    <p>
+        Origin:
+        <input type="text" th:field="*{origin}">
+        <span th:errors="*{origin}" style="color:red"></span>
+    </p>
+
+    <p>
+        Date:
+        <input type="date" th:field="*{date}">
+        <span th:errors="*{date}" style="color:red"></span>
+    </p>
+
+    <button type="submit">Update</button>
+</form>
+
+<br>
+<a href="/">Back</a>
+
+</body>
+</html>

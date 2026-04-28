@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Museum Management</title>
+</head>
+<body>
+
+<h2>📚 Artifact List</h2>
+
+<!-- SEARCH -->
+<form action="/search" method="get">
+    <input type="text" name="keyword" placeholder="Search...">
+    <button type="submit">Search</button>
+</form>
+
+<br>
+
+<a href="/create">➕ Create New</a>
+
+<br><br>
+
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Origin</th>
+        <th>Date</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:if="${list.totalElements == 0}">
+        <td colspan="4">No data</td>
+    </tr>
+
+    <tr th:each="a : ${list.content}">
+        <td th:text="${a.name}"></td>
+        <td th:text="${a.origin}"></td>
+        <td th:text="${a.date}"></td>
+        <td>
+            <a th:href="@{'/edit/' + ${a.id}}">Edit</a> |
+            <a th:href="@{'/delete/' + ${a.id}}"
+               onclick="return confirm('Delete?')">Delete</a>
+        </td>
+    </tr>
+</table>
+
+<br>
+
+<!-- PAGINATION -->
+<div>
+    <a th:if="${list.hasPrevious()}"
+       th:href="@{'/?page=' + ${list.number - 1}}">Prev</a>
+
+    <span th:text="${list.number}"></span>
+
+    <a th:if="${list.hasNext()}"
+       th:href="@{'/?page=' + ${list.number + 1}}">Next</a>
+</div>
+
+</body>
+</html>
